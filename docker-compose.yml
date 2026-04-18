@@ -1,0 +1,12 @@
+# Optional: local Postgres if you switch prisma/schema.prisma back to provider "postgresql".
+# Default app database is SQLite (./dev.db) — no Docker required.
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: bungee_connect_tms
